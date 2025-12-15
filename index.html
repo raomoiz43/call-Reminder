@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Call Reminder App</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    
+    <div class="heading"><h1>No Reminder Call Here <span>Please Enter Call Info</span></h1></div>
+
+    <!-- Side Controls -->
+    <div class="side-controls">
+      <button class="control-btn" id="addBtn"><i class="fa fa-plus"></i></button>
+      <button class="control-btn" id="upbtn"><i class="fa-solid fa-arrow-up"></i></button>
+      <button class="control-btn" id="downbtn"><i class="fa-solid fa-arrow-down"></i></button>
+    </div>
+
+    <!-- Card Stack -->
+    <div class="card-stack" id="cardStack">
+      <!-- Category Dots -->
+      <div class="category-dots">
+        <span class="dot black"></span>
+        <span class="dot purple"></span>
+        <span class="dot orange"></span>
+        <span class="dot teal"></span>
+      </div>
+     
+    </div>
+
+    <!-- Popup Form (Restored Structure & Dark Theme) -->
+    <div class="popup-overlay" id="popupOverlay">
+      <form class="popup">
+        <h2>New Call</h2>
+        <div class="form-group">
+          <label>Image URL</label>
+          <input type="text" placeholder="https://example.com/photo.jpg" />
+        </div>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Enter full name" />
+        </div>
+        <div class="form-group">
+            <label>Phone Number</label>
+            <div class="phone-input-group">
+                <select id="countryCode">
+                    <option value="+1" selected>+1 (USA/CAN)</option>
+                    <option value="+44">+44 (UK)</option>
+                    <option value="+91">+91 (India)</option>
+                    <option value="+49">+49 (Germany)</option>
+                    <option value="+81">+81 (Japan)</option>
+                    <option value="+86">+86 (China)</option>
+                    <option value="+92">+92 (Pakistan)</option>
+                    </select>
+                <input type="number" id="phoneNumber" placeholder="e.g., 5551234567" />
+            </div>
+        </div>
+        <div class="form-group">
+          <label>Home Town</label>
+          <input type="text" placeholder="Enter home town" />
+        </div>
+        <div class="form-group">
+          <label>Purpose</label>
+          <input type="text" placeholder="e.g. Quick appointment note" />
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <div class="radio-group">
+            <label><input type="radio" name="cat" value="emergency"> Emergency</label>
+            <label><input type="radio" name="cat" value="important"> Important</label>
+            <label><input type="radio" name="cat" value="urgent"> Urgent</label>
+            <label><input type="radio" name="cat" value="no_rush"> No Rush</label>
+          </div>
+        </div>
+        <div class="popup-actions">
+          <input class="btn-create" type="submit" value="Create Note">
+          <button class="btn-close" id="closeBtn">Close</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  
+</body>
+<script src="script.js"></script>
+</html>

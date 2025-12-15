@@ -1,0 +1,553 @@
+:root {
+  /* Light Theme Colors for the Main App (Background & Stack) */
+  --bg-main: #f5f5f7;
+  --card-bg: #ffffff;
+  --card-border: rgba(0, 0, 0, 0.04);
+  --text-primary: #1d1d1f;
+  --text-secondary: #86868b;
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --shadow-deep: 0 20px 40px rgba(0, 0, 0, 0.12);
+
+  --btn-call-bg: #000000;
+  --btn-call-text: #ffffff;
+  --btn-msg-bg: #f5f5f7;
+  --btn-msg-text: #1d1d1f;
+
+  --accent-purple: #9b59b6;
+  --accent-orange: #f39c12;
+  --accent-teal: #1abc9c;
+
+  /* Dark Theme Colors specifically for the Popup Form (Restored) */
+  --popup-bg: #1f1f1f;
+  --popup-border: rgba(255, 255, 255, 0.08);
+  --popup-input-bg: #2a2a2a;
+  --popup-text-main: #ffffff;
+  --popup-text-sec: #bdbdbd;
+  --popup-accent-red: #7d0c0c;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-main);
+  height: 100vh;
+  /* display: flex; */
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* Use viewport units for minimum height on mobile devices */
+  min-height: 100dvh; 
+}
+.heading{
+   display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 50px;
+}
+.heading h1{
+  font-size: 3.2em;
+  text-align: center;  
+}
+.heading span{
+  color: #7d0c0c;
+}
+
+.app-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  /* Add padding to prevent content from touching screen edges */
+  padding: 20px; 
+}
+
+/* --- Card Stack (Light Theme) --- */
+.card-stack {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 380px; /* Fixed width for standard view */
+  max-width: 95%; /* Max width for smaller screens */
+  height: 280px;
+}
+
+.call-card {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transform-origin: center bottom;
+}
+
+/* Base stack styling for the top three cards, applied by JS, 
+   but keeping original nth-child for initial render/no-js fallback consistency */
+.call-card:nth-child(2) {
+  z-index: 3;
+  opacity: 1;
+  transform: translateY(0) scale(1); /* Ensure the first card is fully visible */
+}
+
+.call-card:nth-child(3) {
+  z-index: 2;
+  opacity: 0.98;
+  transform: translateY(10px) scale(0.98);
+}
+
+.call-card:nth-child(4) {
+  z-index: 1;
+  opacity: 0.96;
+  transform: translateY(20px) scale(0.96);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.name {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+  /* Allow name to wrap if too long */
+  word-break: break-word; 
+}
+
+.card-body {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.card-body span:nth-child(even) {
+  color: var(--text-primary);
+  text-align: right;
+  font-weight: 500;
+  /* Allow data to wrap */
+  word-break: break-word; 
+}
+
+.card-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  flex: 1;
+  padding: 12px 0;
+  border-radius: 99px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.1s, opacity 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  /* Ensure button text is centered correctly */
+  line-height: 1; 
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-call {
+  background: var(--btn-call-bg);
+  color: var(--btn-call-text);
+}
+
+.btn-call i {
+  font-size: 14px;
+}
+
+.btn-message {
+  background: var(--btn-msg-bg);
+  color: var(--btn-msg-text);
+}
+
+.btn-message:hover {
+  background: #e5e5ea;
+}
+
+/* --- Side Controls --- */
+.side-controls {
+  position: absolute;
+  /* Position controls relative to the card stack's center */
+  left: calc(50% - 280px); 
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 10;
+}
+
+.control-btn {
+  width: 48px; /* Slightly larger buttons */
+  height: 48px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.control-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.control-btn:active {
+  transform: scale(0.95);
+}
+
+/* --- Category Dots --- */
+.category-dots {
+  position: absolute;
+  right: -50px; /* Adjusted position */
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  z-index: 10; /* Ensure visibility */
+}
+
+.dot {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.dot:hover {
+  transform: scale(1.2);
+}
+
+.dot.black {
+  background: #000;
+}
+
+.dot.purple {
+  background: var(--accent-purple);
+}
+
+.dot.orange {
+  background: var(--accent-orange);
+}
+
+.dot.teal {
+  background: var(--accent-teal);
+}
+
+/* --- Popup Form (Restored Dark Theme) --- */
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    
+    display: none; 
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.popup-overlay.active {
+    display: flex;
+}
+
+.popup {
+    width: 420px;
+    max-width: 90%;
+    background: var(--bg-main); /* Dark background */
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid var(--popup-border);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    box-sizing: border-box; /* Ensure padding is included in width */
+}
+
+.popup h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: var(--btn-call-bg); /* White text */
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    color: var(--popup-bg); /* Grey text */
+    margin-bottom: 6px;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* Base style for text/number inputs */
+.form-group input[type="text"],
+.form-group input[type="number"] {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--btn-call-text); /* Dark input bg */
+    border: 1px solid var(--btn-msg-text);
+    color: var(--popup-text-main); /* White input text */
+    font-size: 14px;
+    box-sizing: border-box; /* Essential for flex layout */
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="number"]:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: none;
+    background: var(--popup-input-bg);
+}
+
+/* --- PROFESSIONAL PHONE INPUT STYLING --- */
+
+/* Container for Country Code Select and Phone Number Input */
+.phone-input-group {
+    display: flex; /* Aligns select and input horizontally */
+    gap: 8px; /* Small space between the two fields */
+    width: 100%;
+}
+
+/* Style for the Country Code Select Dropdown */
+.phone-input-group select {
+    /* Inherit base input styles for a unified look */
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--btn-call-text); 
+    border: 1px solid var(--btn-msg-text);
+    color: var(--popup-text-main); 
+    font-size: 14px;
+    box-sizing: border-box;
+
+    /* Specific Select Properties */
+    flex-shrink: 0; /* Prevents shrinking on smaller screens */
+    width: 100px; /* Fixed width for a professional appearance */
+    max-width: 30%; 
+
+    /* Remove default system arrow on some browsers (optional, requires custom arrow styling) */
+    /* -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none; */
+}
+
+.phone-input-group select:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: none;
+    background: var(--popup-input-bg);
+}
+
+/* Style for the Phone Number Input */
+.phone-input-group input[type="number"] {
+    flex-grow: 1; /* Takes up the remaining space */
+    width: auto; /* Overrides the 100% width from the general style */
+    min-width: 0; /* Allows input to shrink correctly within flex container */
+}
+
+
+/* Radio Group Styling (Restored) */
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--btn-msg-text);
+    cursor: pointer;
+    margin-bottom: 0;
+}
+
+.radio-group input[type="radio"] {
+    cursor: pointer;
+    accent-color: var(--popup-text-main);
+}
+.radio-group input[type="radio"]:active {
+    accent-color: var(--accent-teal);
+}
+
+.popup-actions {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-create,
+.btn-close {
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    width: 100%;
+}
+
+.btn-create {
+    background: #000;
+    color: #fff;
+}
+
+.btn-close {
+    background: var(--popup-accent-red); 
+    color: #fff;
+}
+
+.btn-create:hover,
+.btn-close:hover {
+    opacity: 0.8;
+}
+a {
+  text-decoration: none;
+}
+
+/* --- Responsive Layout Adjustments --- */
+
+/* Tablet / Smaller Desktop (Max Width 1024px) */
+@media (max-width: 1024px) {
+  .side-controls {
+    /* Move side controls slightly closer to the center */
+    left: calc(50% - 250px); 
+  }
+}
+
+/* Mobile Devices (Max Width 600px - Adjusted from 480px) */
+@media (max-width: 600px) {
+  .app-wrapper {
+    padding: 15px;
+  }
+  
+  .card-stack {
+    /* Use dynamic width for better mobile fit */
+    width: 90%; 
+    height: auto; /* Allow height to adjust */
+    top: 26%; /* Move up slightly to make room for controls */
+  }
+  
+  .call-card {
+    padding: 20px;
+  }
+  
+  .name {
+    font-size: 20px;
+  }
+
+  .card-body {
+    grid-template-columns: 1fr 1fr; /* Keep 2 columns, but adjust padding */
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .card-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .btn {
+    padding: 10px 0;
+    font-size: 14px;
+  }
+
+  /* Reposition side controls to the bottom center */
+  .side-controls {
+    position: fixed; /* Use fixed for better control */
+    left: 50%;
+    bottom: 30px;
+    top: auto;
+    transform: translateX(-50%);
+    flex-direction: row;
+    width: 90%;
+    justify-content: space-around;
+    gap: 10px;
+    background: var(--card-bg);
+    padding: 10px;
+    border-radius: 15px;
+    box-shadow: var(--shadow-deep);
+  }
+  
+  .control-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 22px;
+    box-shadow: none; /* Remove redundant shadow */
+  }
+
+  /* Hide category dots on mobile */
+  .category-dots {
+    display: flex;
+        flex-direction: row;
+        top: 410px;
+        right: 166px;
+  }
+}
+
+/* Small Mobile Devices (Max Width 375px) */
+@media (max-width: 375px) {
+  .side-controls {
+    width: 95%;
+    bottom: 15px;
+  }
+  
+  .control-btn {
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+  }
+}
